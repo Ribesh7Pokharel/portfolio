@@ -143,6 +143,7 @@ export const volunteer = {
 // Everything else shows automatically, including new repos. Names are as on GitHub.
 export const hiddenRepos = [
   "portfolio",
+  "Ribesh7Pokharel", // GitHub profile README
   "Final",
   "sit323-737-2024-t1-prac7p",
   "sit323-2025-prac4p-",
