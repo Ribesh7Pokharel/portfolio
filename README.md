@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ribesh Pokharel · Portfolio
 
-## Getting Started
+Personal portfolio built with Next.js 16, React 19 and Tailwind CSS 4.
 
-First, run the development server:
+- **About, experience, skills, education, contact**: all content lives in [`lib/profile.ts`](lib/profile.ts).
+- **Projects**: pulled live from GitHub ([`lib/github.ts`](lib/github.ts)), sorted newest activity first, and refreshed every hour, so new repos appear without a redeploy. Visitors can filter by language, search, open a project to read its README on the page, or go to the repo or live demo.
+- **Chat assistant**: answers questions and moves visitors around the site (scrolls to sections, opens projects).
+  - With no setup it uses a built-in, free assistant ([`lib/chat-local.ts`](lib/chat-local.ts)).
+  - Add an `ANTHROPIC_API_KEY` to switch to a Claude-powered assistant ([`app/api/chat/route.ts`](app/api/chat/route.ts)). If the API fails, it falls back to the built-in one.
+- **Resume**: `public/Ribesh_Pokharel_Resume.pdf` (replace the file to update it).
+
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Deploy (free)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Vercel (recommended)
+1. Push this folder to a GitHub repo.
+2. On https://vercel.com, choose **Add New → Project** and import the repo. No settings needed.
+3. Optional: under **Settings → Environment Variables** add the values from `.env.example`, then redeploy.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Netlify
+1. Push to GitHub, then **Add new site → Import an existing project** on https://netlify.com.
+2. Netlify detects Next.js automatically (build command `npm run build`).
+3. Optional: add the environment variables under **Site configuration → Environment variables**.
 
-## Learn More
+## Environment variables (all optional)
 
-To learn more about Next.js, take a look at the following resources:
+| Name | What it does |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Your live URL, used for link previews |
+| `ANTHROPIC_API_KEY` | Turns on the Claude-powered chatbot (billed per use) |
+| `CHAT_MODEL` | Model for the chatbot, default `claude-opus-5-5` |
+| `GITHUB_TOKEN` | Raises the GitHub API rate limit |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The chat endpoint caps each visitor at 20 messages per 10 minutes and trims long conversations, to keep costs predictable.
