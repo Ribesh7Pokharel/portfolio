@@ -33,3 +33,7 @@ const languageColors: Record<string, string> = {
 export function languageColor(lang: string | null) {
   return (lang && languageColors[lang]) || "#8b8b8b";
 }
+
+/** URL slug for a project page: /projects/<slug>. GitHub repo names are case-insensitive. */
+export const repoSlug = (name: string) => name.toLowerCase();
+export const projectHref = (name: string) => `/projects/${encodeURIComponent(repoSlug(name))}`;

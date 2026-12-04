@@ -3,7 +3,7 @@
 Personal portfolio built with Next.js 16, React 19 and Tailwind CSS 4.
 
 - **About, experience, skills, education, contact**: all content lives in [`lib/profile.ts`](lib/profile.ts).
-- **Projects**: pulled live from GitHub ([`lib/github.ts`](lib/github.ts)), sorted newest activity first, and refreshed every hour, so new repos appear without a redeploy. Visitors can filter by language, search, open a project to read its README on the page, or go to the repo or live demo.
+- **Projects**: pulled live from GitHub ([`lib/github.ts`](lib/github.ts)), sorted newest activity first, and refreshed every hour, so new repos appear without a redeploy. The home page shows the latest six; `/projects` lists them all with language filters and search, and each project has its own page (`/projects/<repo-name>`) showing its README, languages and links.
 - **Chat assistant**: answers questions and moves visitors around the site (scrolls to sections, opens projects).
   - With no setup it uses a built-in, free assistant ([`lib/chat-local.ts`](lib/chat-local.ts)).
   - Add an `ANTHROPIC_API_KEY` to switch to a Claude-powered assistant ([`app/api/chat/route.ts`](app/api/chat/route.ts)). If the API fails, it falls back to the built-in one.
@@ -35,6 +35,6 @@ npm run dev      # http://localhost:3000
 | `NEXT_PUBLIC_SITE_URL` | Your live URL, used for link previews |
 | `ANTHROPIC_API_KEY` | Turns on the Claude-powered chatbot (billed per use) |
 | `CHAT_MODEL` | Model for the chatbot, default `claude-opus-5-5` |
-| `GITHUB_TOKEN` | Raises the GitHub API rate limit |
+| `GITHUB_TOKEN` | Recommended. Raises the GitHub API limit from 60 to 5,000 requests an hour, which project pages need (each one loads its README and languages). Use a fine-grained token with no extra permissions: public repos need none. |
 
 The chat endpoint caps each visitor at 20 messages per 10 minutes and trims long conversations, to keep costs predictable.

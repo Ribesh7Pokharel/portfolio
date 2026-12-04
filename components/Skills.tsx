@@ -2,32 +2,27 @@ import { skills } from "@/lib/profile";
 import { Section } from "./ui";
 import Reveal from "./Reveal";
 
-const highlight = new Set(["Dart", "Flutter", "BLoC", "Next.js", "TypeScript", "React.js", "Tailwind CSS"]);
+const daily = new Set(["Dart", "Flutter", "BLoC", "Next.js", "TypeScript", "React.js", "Tailwind CSS"]);
 
 export default function Skills() {
   return (
-    <Section id="skills" eyebrow="03 · Skills" title={<>The <span className="italic text-accent-soft">toolkit.</span></>} intro="Highlighted tools are the ones I use every day.">
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {skills.map((g, i) => (
-          <Reveal key={g.group} delay={i * 60} className={i === 0 ? "lg:col-span-1" : ""}>
-            <div className="h-full rounded-3xl border border-line bg-surface p-6">
-              <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-dim">{g.group}</h3>
-              <ul className="mt-4 flex flex-wrap gap-2">
+    <Section id="skills" title="Skills" intro="The ones in bold are what I use every day.">
+      <dl className="divide-y divide-line border-y border-line">
+        {skills.map((g) => (
+          <Reveal key={g.group} className="grid gap-2 py-5 sm:grid-cols-[11rem_1fr] sm:gap-8">
+            <dt className="text-sm text-dim sm:pt-0.5">{g.group}</dt>
+            <dd>
+              <ul className="flex flex-wrap gap-x-5 gap-y-1.5 text-[15px]">
                 {g.items.map((s) => (
-                  <li
-                    key={s}
-                    className={`rounded-xl px-3 py-1.5 text-sm transition-transform hover:-translate-y-0.5 ${
-                      highlight.has(s) ? "border border-accent/30 bg-accent/10 text-accent-soft" : "border border-line bg-white/[0.03] text-ink/85"
-                    }`}
-                  >
+                  <li key={s} className={daily.has(s) ? "font-semibold text-ink" : "text-muted"}>
                     {s}
                   </li>
                 ))}
               </ul>
-            </div>
+            </dd>
           </Reveal>
         ))}
-      </div>
+      </dl>
     </Section>
   );
 }

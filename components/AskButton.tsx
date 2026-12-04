@@ -11,7 +11,7 @@ export default function AskButton({ label = "Ask my assistant", question }: { la
     <button
       type="button"
       onClick={() => openChat(question)}
-      className="inline-flex items-center gap-2 rounded-full border border-line bg-white/[0.03] px-6 py-3.5 text-sm text-ink transition-colors hover:border-accent/50 hover:bg-white/[0.06]"
+      className="inline-flex items-center gap-2 rounded-md border border-ink/20 px-5 py-3 text-sm text-ink transition-colors hover:border-ink/40 hover:bg-ink/[0.03]"
     >
       <Icon.Chat width={16} height={16} /> {label}
     </button>

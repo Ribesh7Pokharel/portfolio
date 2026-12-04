@@ -1,8 +1,9 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { Fragment, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { localReply, suggestions } from "@/lib/chat-local";
-import { prettyRepoName } from "@/lib/format";
+import { prettyRepoName, projectHref } from "@/lib/format";
 import { profile, sections } from "@/lib/profile";
 import type { ChatMessage, Repo } from "@/lib/types";
 import { Icon } from "./ui";
@@ -12,7 +13,7 @@ const MARKER = /\[\[(section|repo|link):([^\]]+)\]\]/g;
 
 const greeting: ChatMessage = {
   role: "assistant",
-  content: `Hi, I'm ${profile.firstName}'s assistant 👋 Ask me about experience, skills or projects, or I can show you around the site.`,
+  content: `Hi, I'm ${profile.firstName}'s assistant. Ask me about experience, skills or projects, or I can show you around the site.`,
 };
 
 type Action = { kind: "section" | "repo" | "link"; value: string };
@@ -52,6 +53,7 @@ function renderText(text: string): ReactNode {
 }
 
 export default function ChatWidget({ repos }: { repos: Repo[] }) {
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([greeting]);
   const [input, setInput] = useState("");
@@ -145,11 +147,13 @@ export default function ChatWidget({ repos }: { repos: Repo[] }) {
 
   const runAction = (a: Action) => {
     if (a.kind === "section") {
-      document.getElementById(a.value)?.scrollIntoView({ behavior: "smooth" });
+      // Sections live on the home page; from other pages, go there first.
+      const el = window.location.pathname === "/" ? document.getElementById(a.value) : null;
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+      else router.push(a.value === "projects" ? "/projects" : `/#${a.value}`);
       closeOnMobile();
     } else if (a.kind === "repo") {
-      document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
-      window.dispatchEvent(new CustomEvent("open-project", { detail: a.value }));
+      router.push(projectHref(a.value));
       closeOnMobile();
     }
   };
@@ -170,7 +174,7 @@ export default function ChatWidget({ repos }: { repos: Repo[] }) {
         onClick={() => setOpen((o) => !o)}
         aria-label={open ? "Close chat" : "Open chat assistant"}
         aria-expanded={open}
-        className={`fixed bottom-5 right-5 z-50 flex items-center gap-2.5 rounded-full bg-accent text-bg shadow-[0_10px_40px_-8px_rgba(255,106,61,0.6)] transition-all hover:-translate-y-0.5 sm:bottom-6 sm:right-6 ${
+        className={`fixed bottom-5 right-5 z-50 flex items-center gap-2.5 rounded-full bg-accent text-bg shadow-lg shadow-black/20 transition-colors hover:bg-ink sm:bottom-6 sm:right-6 ${
           open ? "h-14 w-14 justify-center max-sm:hidden" : "h-14 w-14 justify-center sm:w-auto sm:pl-4 sm:pr-5"
         }`}
       >
@@ -188,20 +192,20 @@ export default function ChatWidget({ repos }: { repos: Repo[] }) {
       <div
         role="dialog"
         aria-label="Chat with Ribesh's assistant"
-        className={`fixed z-50 flex flex-col overflow-hidden border-line bg-surface shadow-2xl shadow-black/60 transition-all duration-300 max-sm:inset-0 sm:bottom-24 sm:right-6 sm:h-[min(620px,calc(100dvh-8rem))] sm:w-[400px] sm:rounded-3xl sm:border ${
+        className={`fixed z-50 flex flex-col overflow-hidden border-line bg-surface shadow-2xl shadow-black/20 transition-all duration-300 max-sm:inset-0 sm:bottom-24 sm:right-6 sm:h-[min(620px,calc(100dvh-8rem))] sm:w-[400px] sm:rounded-2xl sm:border ${
           open ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
         }`}
       >
         <header className="flex items-center gap-3 border-b border-line bg-surface-2/60 px-5 py-4">
-          <span className="relative grid h-10 w-10 place-items-center rounded-full bg-accent font-display text-lg text-bg">
+          <span className="relative grid h-10 w-10 place-items-center rounded-full bg-accent font-display text-xl text-bg">
             R
-            <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-surface bg-mint" />
+            <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-surface bg-[#6fa37f]" />
           </span>
           <div className="min-w-0 flex-1">
             <p className="text-sm font-medium text-ink">Ribesh&apos;s assistant</p>
             <p className="text-xs text-dim">Ask about work, skills and projects</p>
           </div>
-          <button type="button" onClick={() => setOpen(false)} aria-label="Close chat" className="grid h-9 w-9 place-items-center rounded-full text-muted hover:bg-white/5 hover:text-ink">
+          <button type="button" onClick={() => setOpen(false)} aria-label="Close chat" className="grid h-9 w-9 place-items-center rounded-full text-muted hover:bg-ink/5 hover:text-ink">
             <Icon.Close />
           </button>
         </header>
@@ -219,13 +223,13 @@ export default function ChatWidget({ repos }: { repos: Repo[] }) {
             return (
               <div key={i} className="flex flex-col items-start gap-2">
                 {typing ? (
-                  <div className="flex gap-1 rounded-2xl rounded-bl-md bg-white/[0.05] px-4 py-3.5" aria-label="Typing">
+                  <div className="flex gap-1 rounded-2xl rounded-bl-md bg-surface-2 px-4 py-3.5" aria-label="Typing">
                     {[0, 1, 2].map((d) => (
                       <span key={d} className="h-1.5 w-1.5 rounded-full bg-muted" style={{ animation: `dot-bounce 1.2s ${d * 0.15}s infinite` }} />
                     ))}
                   </div>
                 ) : (
-                  text && <div className="max-w-[90%] rounded-2xl rounded-bl-md bg-white/[0.05] px-4 py-2.5 text-sm leading-relaxed text-ink/90">{renderText(text)}</div>
+                  text && <div className="max-w-[90%] rounded-2xl rounded-bl-md bg-surface-2 px-4 py-2.5 text-sm leading-relaxed text-ink">{renderText(text)}</div>
                 )}
                 {actions.length > 0 && (
                   <div className="flex max-w-[95%] flex-wrap gap-1.5">
@@ -236,7 +240,7 @@ export default function ChatWidget({ repos }: { repos: Repo[] }) {
                           href={a.value.split("|")[1]}
                           target={a.value.includes("mailto:") ? undefined : "_blank"}
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 rounded-full border border-accent/40 px-3 py-1.5 text-xs text-accent-soft transition-colors hover:bg-accent hover:text-bg"
+                          className="inline-flex items-center gap-1 rounded-full border border-accent/40 px-3 py-1.5 text-xs text-accent transition-colors hover:bg-accent hover:text-bg"
                         >
                           {actionLabel(a)} <Icon.Arrow width={12} height={12} />
                         </a>
@@ -245,7 +249,7 @@ export default function ChatWidget({ repos }: { repos: Repo[] }) {
                           key={j}
                           type="button"
                           onClick={() => runAction(a)}
-                          className="inline-flex items-center gap-1 rounded-full border border-line bg-white/[0.03] px-3 py-1.5 text-xs text-ink transition-colors hover:border-accent/50"
+                          className="inline-flex items-center gap-1 rounded-full border border-line bg-bg px-3 py-1.5 text-xs text-ink transition-colors hover:border-accent/60"
                         >
                           {a.kind === "repo" && <Icon.Github width={12} height={12} />}
                           {actionLabel(a)}
@@ -261,7 +265,7 @@ export default function ChatWidget({ repos }: { repos: Repo[] }) {
           {showSuggestions && (
             <div className="flex flex-wrap gap-2 pt-1">
               {suggestions.map((s) => (
-                <button key={s} type="button" onClick={() => send(s)} className="rounded-full border border-line px-3 py-1.5 text-xs text-muted transition-colors hover:border-accent/50 hover:text-ink">
+                <button key={s} type="button" onClick={() => send(s)} className="rounded-full border border-line px-3 py-1.5 text-xs text-muted transition-colors hover:border-accent/60 hover:text-ink">
                   {s}
                 </button>
               ))}

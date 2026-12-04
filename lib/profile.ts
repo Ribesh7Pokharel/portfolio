@@ -11,6 +11,11 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/ribesh-pokharel",
   resume: "/Ribesh_Pokharel_Resume.pdf",
   openTo: ["Flutter Developer", "Frontend Developer", "Software Developer"],
+  // Freelance availability, shown in the hero, the contact section and the chatbot.
+  freelance: {
+    available: true,
+    services: ["Flutter mobile apps", "Next.js and React websites", "Landing pages", "SEO and performance fixes"],
+  },
   tagline:
     "I build mobile and web products: Flutter apps people tap through every day, and fast, search-friendly websites in Next.js.",
   about: [

@@ -53,7 +53,7 @@ How to answer:
 
 Navigation markers: the site turns these into buttons, so add them whenever they help.
 - [[section:ID]] scrolls to a section. Valid IDs: ${sections.map((s) => s.id).join(", ")}.
-- [[repo:EXACT_REPO_NAME]] opens that project's details on the site (use names exactly as listed below).
+- [[repo:EXACT_REPO_NAME]] opens that project's page on the site (use names exactly as listed below).
 - [[link:Label|URL]] for external links: email (mailto:${profile.email}), GitHub (${profile.github}), LinkedIn (${profile.linkedin}), resume (${profile.resume}), or a project's live URL.
 Put markers at the end of the reply, separated by spaces.
 
@@ -61,7 +61,8 @@ Put markers at the end of the reply, separated by spaces.
 Name: ${profile.name}
 Role: ${profile.role}
 Location: ${profile.location}
-Open to: ${profile.openTo.join(", ")}
+Open to: ${profile.openTo.join(", ")} roles
+Freelance: available for freelance projects: ${profile.freelance.services.join(", ")}
 Email: ${profile.email}
 About: ${profile.about.join(" ")}
 

@@ -1,25 +1,29 @@
 import type { ReactNode, SVGProps } from "react";
 import Reveal from "./Reveal";
 
-export function Section({ id, eyebrow, title, intro, children }: { id: string; eyebrow: string; title: ReactNode; intro?: ReactNode; children: ReactNode }) {
+// A ruled, two-column section: the heading sits on the left on large screens.
+export function Section({ id, title, intro, children }: { id: string; title: string; intro?: ReactNode; children: ReactNode }) {
   return (
-    <section id={id} className="relative mx-auto w-full max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
-      <Reveal>
-        <p className="font-mono text-xs uppercase tracking-[0.25em] text-accent">{eyebrow}</p>
-        <h2 className="mt-3 font-display text-4xl leading-[1.05] text-ink sm:text-5xl md:text-6xl">{title}</h2>
-        {intro && <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">{intro}</p>}
-      </Reveal>
-      <div className="mt-12 sm:mt-14">{children}</div>
+    <section id={id} className="mx-auto w-full max-w-6xl px-5 sm:px-8">
+      <div className="grid gap-6 border-t border-line py-14 sm:py-20 lg:grid-cols-[12rem_1fr] lg:gap-12">
+        <Reveal className="lg:sticky lg:top-24 lg:self-start">
+          <h2 className="font-display text-3xl tracking-[-0.01em] text-ink sm:text-4xl">{title}</h2>
+        </Reveal>
+        <div className="min-w-0">
+          {intro && (
+            <Reveal>
+              <p className="mb-10 max-w-2xl text-lg leading-relaxed text-muted">{intro}</p>
+            </Reveal>
+          )}
+          {children}
+        </div>
+      </div>
     </section>
   );
 }
 
 export function Chip({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return (
-    <span className={`inline-flex items-center rounded-full border border-line bg-white/[0.03] px-3 py-1 text-xs text-muted ${className}`}>
-      {children}
-    </span>
-  );
+  return <span className={`inline-flex items-center rounded-md border border-line bg-surface px-2.5 py-1 text-xs text-muted ${className}`}>{children}</span>;
 }
 
 type IconProps = SVGProps<SVGSVGElement>;
@@ -88,6 +92,17 @@ export const Icon = {
     <svg {...base} {...p}>
       <circle cx="11" cy="11" r="7" />
       <path d="m20 20-3.5-3.5" />
+    </svg>
+  ),
+  Sun: (p: IconProps) => (
+    <svg {...base} {...p}>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+    </svg>
+  ),
+  Moon: (p: IconProps) => (
+    <svg {...base} {...p}>
+      <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
     </svg>
   ),
   Globe: (p: IconProps) => (

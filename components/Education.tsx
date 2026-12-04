@@ -4,22 +4,22 @@ import Reveal from "./Reveal";
 
 export default function Education() {
   return (
-    <Section id="education" eyebrow="05 · Education" title={<>Where I <span className="italic text-accent-soft">learned.</span></>}>
-      <div className="grid gap-4 md:grid-cols-2">
-        {education.map((e, i) => (
-          <Reveal key={e.degree} delay={i * 80}>
-            <article className="h-full rounded-3xl border border-line bg-surface p-6 sm:p-8">
-              <p className="font-mono text-xs text-dim">{e.period}</p>
-              <h3 className="mt-3 text-xl font-semibold tracking-tight text-ink">{e.degree}</h3>
-              <p className="mt-1 text-muted">
-                {e.school} · {e.location}
+    <Section id="education" title="Education">
+      <div className="space-y-10">
+        {education.map((e) => (
+          <Reveal key={e.degree} className="grid gap-2 sm:grid-cols-[9.5rem_1fr] sm:gap-8">
+            <p className="pt-1 text-sm text-dim">{e.period}</p>
+            <div>
+              <h3 className="text-xl font-semibold tracking-tight text-ink">{e.degree}</h3>
+              <p className="mt-0.5 text-muted">
+                {e.school}, {e.location}
               </p>
-              <div className="mt-5 flex flex-wrap gap-2">
+              <div className="mt-4 flex flex-wrap gap-2">
                 {e.subjects.map((s) => (
                   <Chip key={s}>{s}</Chip>
                 ))}
               </div>
-            </article>
+            </div>
           </Reveal>
         ))}
       </div>

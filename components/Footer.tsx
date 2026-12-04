@@ -7,7 +7,7 @@ export default function Footer() {
         <p>
           © {profile.name}. Built with Next.js &amp; Tailwind.
         </p>
-        <a href="#top" className="transition-colors hover:text-ink">
+        <a href="#" className="transition-colors hover:text-ink">
           Back to top ↑
         </a>
       </div>

@@ -50,20 +50,20 @@ export function sortLatestFirst(repos: Repo[]): Repo[] {
  * Cached on the server and refreshed every hour, so new repos and pushes
  * show up on the site automatically without a redeploy.
  */
+function githubHeaders(accept = "application/vnd.github+json"): Record<string, string> {
+  const headers: Record<string, string> = { Accept: accept, "X-GitHub-Api-Version": "2022-11-28" };
+  // Optional: a token raises the rate limit from 60 to 5000 requests/hour.
+  if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+  return headers;
+}
+
 export async function getRepos(): Promise<Repo[]> {
   "use cache";
   cacheLife("hours");
 
-  const headers: Record<string, string> = {
-    Accept: "application/vnd.github+json",
-    "X-GitHub-Api-Version": "2022-11-28",
-  };
-  // Optional: a token raises the rate limit from 60 to 5000 requests/hour.
-  if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
-
   const res = await fetch(
     `https://api.github.com/users/${profile.githubUsername}/repos?per_page=100&sort=pushed&type=owner`,
-    { headers },
+    { headers: githubHeaders() },
   );
   if (!res.ok) throw new Error(`GitHub API responded ${res.status}`);
   const data = (await res.json()) as GitHubRepo[];
@@ -78,4 +78,27 @@ export async function getReposSafe(): Promise<Repo[]> {
     console.error("Could not load GitHub repos:", err);
     return [];
   }
+}
+
+/** README as raw markdown, or null when the repo has none. Throws on other errors (e.g. rate limits), which are not cached. */
+export async function getReadme(fullName: string): Promise<string | null> {
+  "use cache";
+  cacheLife("hours");
+
+  const res = await fetch(`https://api.github.com/repos/${fullName}/readme`, { headers: githubHeaders("application/vnd.github.raw+json") });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`GitHub README responded ${res.status}`);
+  const text = await res.text();
+  return text.trim() ? text : null;
+}
+
+/** Bytes of code per language, largest first. */
+export async function getLanguages(fullName: string): Promise<[string, number][]> {
+  "use cache";
+  cacheLife("hours");
+
+  const res = await fetch(`https://api.github.com/repos/${fullName}/languages`, { headers: githubHeaders() });
+  if (!res.ok) throw new Error(`GitHub languages responded ${res.status}`);
+  const data = (await res.json()) as Record<string, number>;
+  return Object.entries(data).sort((a, b) => b[1] - a[1]);
 }

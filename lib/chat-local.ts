@@ -71,11 +71,11 @@ const intents: Intent[] = [
       return `${profile.firstName} has ${own.length} public projects on GitHub, newest first. A few highlights:\n\n${own
         .slice(0, 4)
         .map(repoLine)
-        .join("\n")}\n\nClick a project to read its README right here, or open it on GitHub.\n\n[[section:projects]]`;
+        .join("\n")}\n\nPick one to open its page, or see the full list.\n\n[[section:projects]]`;
     },
   },
   {
-    keys: ["zum", "current job", "current role", "where does he work", "where does she work", "where do they work", "where do you work", "job", "employer", "ride"],
+    keys: ["zum", "does ribesh work", "ribesh work", "work now", "currently work", "current job", "current role", "where does he work", "where does she work", "where do they work", "where do you work", "job", "employer", "ride"],
     answer: () => {
       const e = experience[0];
       return `${profile.firstName} is an **${e.title} at ${e.company}** (${e.period}). The work covers features for the ZumRides ride-sharing app in Flutter with BLoC (auth flows, settings, payment options, onboarding) plus the company website in Next.js, TypeScript and Tailwind, including SEO work like structured data, Open Graph tags, sitemaps and new FAQ/Pricing pages.\n\n[[section:experience]]`;
@@ -115,9 +115,14 @@ const intents: Intent[] = [
       `${profile.firstName} is based in **${profile.location}**. ${profile.firstName} studied and worked in Melbourne, Australia for several years before that. For questions about relocation or remote work, email ${profile.email}.\n\n[[section:contact]]`,
   },
   {
-    keys: ["available", "open to", "looking for", "role", "position", "opportunit"],
+    keys: ["freelanc", "contract", "gig", "side project", "my project", "my app", "my website", "build me", "build my", "for my business", "client"],
     answer: () =>
-      `Yes, ${profile.firstName} is open to **${profile.openTo.join(", ")}** roles on a collaborative team.\n\n[[link:Email ${profile.firstName}|mailto:${profile.email}]] [[link:Download resume|${profile.resume}]]`,
+      `Yes, ${profile.firstName} takes on **freelance work**: ${profile.freelance.services.join(", ")}. Email with a short description of the project and a rough timeline.\n\n[[link:Email ${profile.firstName}|mailto:${profile.email}]] [[section:projects]]`,
+  },
+  {
+    keys: ["available", "open to", "looking for", "role", "position", "opportunit", "hiring", "open to work"],
+    answer: () =>
+      `Yes, ${profile.firstName} is open to **${profile.openTo.join(", ")}** roles on a collaborative team, and to freelance projects (${profile.freelance.services.join(", ")}).\n\n[[link:Email ${profile.firstName}|mailto:${profile.email}]] [[link:Download resume|${profile.resume}]]`,
   },
   {
     keys: ["who", "about", "yourself", "himself", "herself", "themselves", "tell me", "introduce", "ribesh", "summary"],
@@ -163,6 +168,6 @@ export const suggestions = [
   "What's Ribesh working on now?",
   "Show me the projects",
   "What's the tech stack?",
-  "Open to new roles?",
+  "Open to work or freelance?",
   "How do I get in touch?",
 ];
