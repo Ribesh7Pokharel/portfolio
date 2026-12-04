@@ -8,7 +8,7 @@ export const profile = {
   email: "ribeshpokharel@gmail.com",
   github: "https://github.com/Ribesh7Pokharel",
   githubUsername: "Ribesh7Pokharel",
-  linkedin: "https://www.linkedin.com/in/ribesh-pokharel",
+  linkedin: "https://www.linkedin.com/in/ribesh-pokharel-866757181/",
   resume: "/Ribesh_Pokharel_Resume.pdf",
   // The live site. NEXT_PUBLIC_SITE_URL overrides it (e.g. for a custom domain).
   site: "https://ribeshportfolio.vercel.app",
