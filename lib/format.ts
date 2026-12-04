@@ -6,7 +6,17 @@ export function formatMonthYear(iso: string) {
   return monthYear.format(new Date(iso));
 }
 
+// Display names for repos whose GitHub names don't read well. Keys are lowercase.
+const displayNames: Record<string, string> = {
+  "itube_app": "iTube App",
+  "news_app": "News App",
+  "-lost-found-app": "Lost & Found App",
+  "flappyblob": "FlappyBlob",
+};
+
 export function prettyRepoName(name: string) {
+  const custom = displayNames[name.toLowerCase()];
+  if (custom) return custom;
   return name
     .replace(/^[-_.]+/, "")
     .replace(/[-_]+/g, " ")

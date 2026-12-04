@@ -1,15 +1,18 @@
 import Link from "next/link";
 import { getReposSafe } from "@/lib/github";
-import { profile } from "@/lib/profile";
+import { featuredRepos, profile } from "@/lib/profile";
 import { Icon, Section } from "./ui";
 import ProjectCard from "./ProjectCard";
 
 const SHOWN = 6;
 const intro = "My latest work, straight from GitHub. New projects show up here on their own.";
 
-// Home page: the most recently updated projects, with a link to the full list.
+// Home page: featured projects first, then the most recently updated, with a link to the full list.
 export default async function Projects() {
   const repos = (await getReposSafe()).filter((r) => !r.fork);
+  const featured = featuredRepos.flatMap((name) => repos.filter((r) => r.name.toLowerCase() === name.toLowerCase()));
+  const shown = [...featured, ...repos.filter((r) => !featured.includes(r))].slice(0, SHOWN);
+  const latestId = repos[0]?.id;
 
   return (
     <Section id="projects" title="Projects" intro={intro}>
@@ -27,9 +30,9 @@ export default async function Projects() {
         </p>
       ) : (
         <ul className="grid gap-4 sm:grid-cols-2">
-          {repos.slice(0, SHOWN).map((r, i) => (
+          {shown.map((r) => (
             <li key={r.id}>
-              <ProjectCard repo={r} latest={i === 0} />
+              <ProjectCard repo={r} latest={r.id === latestId} />
             </li>
           ))}
         </ul>

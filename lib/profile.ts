@@ -160,6 +160,10 @@ export const hiddenRepos = [
   "Weight_Conversion",
 ];
 
+// Shown first on the home page, in this order. The remaining home spots go to the
+// most recently updated projects, so new work still appears there on its own.
+export const featuredRepos = ["dwar", "marriage-card-game", "Digital-Chautari", "realty-portal"];
+
 const hidden = new Set(hiddenRepos.map((n) => n.toLowerCase()));
 export const isHiddenRepo = (name: string) => hidden.has(name.toLowerCase());
 

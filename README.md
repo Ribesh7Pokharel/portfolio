@@ -3,7 +3,7 @@
 Personal portfolio built with Next.js 16, React 19 and Tailwind CSS 4.
 
 - **About, experience, skills, education, contact**: all content lives in [`lib/profile.ts`](lib/profile.ts).
-- **Projects**: pulled live from GitHub ([`lib/github.ts`](lib/github.ts)), sorted newest activity first, and refreshed every hour, so new repos appear without a redeploy. To leave a repo off the site, add its name to `hiddenRepos` in [`lib/profile.ts`](lib/profile.ts). The home page shows the latest six; `/projects` lists them all with language filters and search, and each project has its own page (`/projects/<repo-name>`) showing its README, languages and links.
+- **Projects**: pulled live from GitHub ([`lib/github.ts`](lib/github.ts)), sorted newest activity first, and refreshed every hour, so new repos appear without a redeploy. To leave a repo off the site, add its name to `hiddenRepos` in [`lib/profile.ts`](lib/profile.ts). The home page shows the projects in `featuredRepos` first, then the most recently updated, six in all; `/projects` lists them all with language filters and search, and each project has its own page (`/projects/<repo-name>`) showing its README, languages and links.
 - **Chat assistant**: answers questions and moves visitors around the site (scrolls to sections, opens projects).
   - With no setup it uses a built-in, free assistant ([`lib/chat-local.ts`](lib/chat-local.ts)).
   - Add an `ANTHROPIC_API_KEY` to switch to a Claude-powered assistant ([`app/api/chat/route.ts`](app/api/chat/route.ts)). If the API fails, it falls back to the built-in one.
