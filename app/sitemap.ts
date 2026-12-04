@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
+import { siteUrl } from "@/lib/profile";
 import { getReposSafe } from "@/lib/github";
 import { projectHref } from "@/lib/format";
 
-const site = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
+const site = siteUrl;
 
 // Lets search engines find the home page, the project list and every project page.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

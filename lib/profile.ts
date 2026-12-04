@@ -10,6 +10,8 @@ export const profile = {
   githubUsername: "Ribesh7Pokharel",
   linkedin: "https://www.linkedin.com/in/ribesh-pokharel",
   resume: "/Ribesh_Pokharel_Resume.pdf",
+  // The live site. NEXT_PUBLIC_SITE_URL overrides it (e.g. for a custom domain).
+  site: "https://ribeshportfolio.vercel.app",
   openTo: ["Flutter Developer", "Frontend Developer", "Software Developer"],
   // Freelance availability, shown in the hero, the contact section and the chatbot.
   freelance: {
@@ -136,6 +138,31 @@ export const volunteer = {
   period: "Feb 2024",
   text: "Supported a community initiative promoting women in technology.",
 };
+
+// Repos left off the site: course practicals, empty repos and the portfolio itself.
+// Everything else shows automatically, including new repos. Names are as on GitHub.
+export const hiddenRepos = [
+  "portfolio",
+  "Final",
+  "sit323-737-2024-t1-prac7p",
+  "sit323-2025-prac4p-",
+  "sit323-2025-prac2p",
+  "Space",
+  "Email-Signup",
+  "PostPage",
+  "PortfolioTask1.1P",
+  "VR-AR-Development",
+  "PersonalizedExperienceApp",
+  "ChatBot",
+  "Quiz",
+  "Workout_Timer",
+  "Weight_Conversion",
+];
+
+const hidden = new Set(hiddenRepos.map((n) => n.toLowerCase()));
+export const isHiddenRepo = (name: string) => hidden.has(name.toLowerCase());
+
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || profile.site).replace(/\/$/, "");
 
 // Section ids used by the nav and the chatbot.
 export const sections = [

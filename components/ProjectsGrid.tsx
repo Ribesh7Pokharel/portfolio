@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { Repo } from "@/lib/types";
 import { languageColor } from "@/lib/format";
+import { isHiddenRepo } from "@/lib/profile";
 import { Icon } from "./ui";
 import ProjectCard from "./ProjectCard";
 
@@ -37,7 +38,7 @@ export default function ProjectsGrid({ initialRepos, username }: { initialRepos:
     fetch(`https://api.github.com/users/${username}/repos?per_page=100&sort=pushed&type=owner`)
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then((data: Record<string, unknown>[]) =>
-        setRepos(data.map(fromApi).sort((a, b) => Date.parse(b.pushedAt) - Date.parse(a.pushedAt))),
+        setRepos(data.map(fromApi).filter((r) => !isHiddenRepo(r.name)).sort((a, b) => Date.parse(b.pushedAt) - Date.parse(a.pushedAt))),
       )
       .catch(() => setFailed(true));
   }, [initialRepos.length, username]);

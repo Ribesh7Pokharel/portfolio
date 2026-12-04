@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Repo } from "@/lib/types";
+import { isHiddenRepo } from "@/lib/profile";
 import { fromApi } from "./ProjectsGrid";
 import ProjectDetail from "./ProjectDetail";
 import ReadmeClient from "./ReadmeClient";
@@ -18,9 +19,11 @@ export default function ProjectFallback({ slug, username }: { slug: string; user
       fetch(base).then((r) => (r.ok ? r.json() : Promise.reject(r.status))),
       fetch(`${base}/languages`).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
     ])
-      .then(([repo, langs]: [Record<string, unknown>, Record<string, number>]) =>
-        setState({ repo: fromApi(repo), languages: Object.entries(langs).sort((a, b) => b[1] - a[1]) }),
-      )
+      .then(([raw, langs]: [Record<string, unknown>, Record<string, number>]) => {
+        const repo = fromApi(raw);
+        if (isHiddenRepo(repo.name)) return setState("missing");
+        setState({ repo, languages: Object.entries(langs).sort((a, b) => b[1] - a[1]) });
+      })
       .catch(() => setState("missing"));
   }, [slug, username]);
 

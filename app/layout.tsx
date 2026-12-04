@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import ChatWidget from "@/components/ChatWidget";
 import Footer from "@/components/Footer";
 import { getReposSafe } from "@/lib/github";
-import { profile } from "@/lib/profile";
+import { profile, siteUrl } from "@/lib/profile";
 import "./globals.css";
 
 const body = Public_Sans({ variable: "--font-body", subsets: ["latin"] });
@@ -14,8 +14,7 @@ const serif = Newsreader({ variable: "--font-serif", subsets: ["latin"] });
 const description = `${profile.name}: ${profile.role} building Flutter mobile apps and Next.js websites. Based in ${profile.location}.`;
 
 export const metadata: Metadata = {
-  // Set NEXT_PUBLIC_SITE_URL to your deployed URL so social previews use absolute links.
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+  metadataBase: new URL(siteUrl),
   title: `${profile.name} · ${profile.role}`,
   description,
   keywords: ["Ribesh Pokharel", "Flutter developer", "Frontend developer", "Next.js", "React", "Kathmandu", "portfolio"],

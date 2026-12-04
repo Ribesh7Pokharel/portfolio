@@ -1,5 +1,5 @@
 import { cacheLife } from "next/cache";
-import { profile } from "./profile";
+import { isHiddenRepo, profile } from "./profile";
 import type { Repo } from "./types";
 
 type GitHubRepo = {
@@ -67,7 +67,7 @@ export async function getRepos(): Promise<Repo[]> {
   );
   if (!res.ok) throw new Error(`GitHub API responded ${res.status}`);
   const data = (await res.json()) as GitHubRepo[];
-  return sortLatestFirst(data.map(toRepo));
+  return sortLatestFirst(data.map(toRepo).filter((r) => !isHiddenRepo(r.name)));
 }
 
 /** Never throws: an empty list tells the client to fetch from GitHub itself. */
