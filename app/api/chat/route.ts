@@ -1,7 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { getReposSafe } from "@/lib/github";
 import { formatMonthYear } from "@/lib/format";
-import { earlierRoles, education, experience, profile, sections, skills, volunteer } from "@/lib/profile";
+import { earlierRoles, education, experience, playUrl, profile, sections, skills, volunteer } from "@/lib/profile";
 import type { ChatMessage } from "@/lib/types";
 
 // The AI assistant is optional. Without ANTHROPIC_API_KEY this route answers
@@ -33,7 +33,7 @@ async function systemPrompt() {
     ? repos
         .map(
           (r) =>
-            `- ${r.name} | ${r.language ?? "n/a"} | last updated ${formatMonthYear(r.pushedAt)}${r.homepage ? ` | live: ${r.homepage}` : ""} | ${r.description ?? "no description"}`,
+            `- ${r.name} | ${r.language ?? "n/a"} | last updated ${formatMonthYear(r.pushedAt)}${r.homepage ? ` | live: ${r.homepage}` : ""}${playUrl(r.name) ? ` | play in browser: ${playUrl(r.name)}` : ""} | ${r.description ?? "no description"}`,
         )
         .join("\n")
     : "(GitHub list unavailable right now; point visitors to the GitHub profile.)";

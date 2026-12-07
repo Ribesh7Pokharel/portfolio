@@ -158,11 +158,19 @@ export const hiddenRepos = [
   "Quiz",
   "Workout_Timer",
   "Weight_Conversion",
+  "html-css-and-javascript-building-the-web-4479542", // LinkedIn Learning course repo
 ];
 
 // Shown first on the home page, in this order. The remaining home spots go to the
 // most recently updated projects, so new work still appears there on its own.
 export const featuredRepos = ["dwar", "marriage-card-game", "Digital-Chautari", "realty-portal"];
+
+// Playable builds, shown as a "Play now" button on the project card and page.
+export const playLinks: Record<string, string> = {
+  "marriage-card-game": "https://duplicate-6919.itch.io/marriage-card-game",
+};
+const plays = new Map(Object.entries(playLinks).map(([k, v]) => [k.toLowerCase(), v]));
+export const playUrl = (name: string) => plays.get(name.toLowerCase()) ?? null;
 
 const hidden = new Set(hiddenRepos.map((n) => n.toLowerCase()));
 export const isHiddenRepo = (name: string) => hidden.has(name.toLowerCase());

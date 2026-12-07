@@ -1,9 +1,11 @@
 import Link from "next/link";
 import type { Repo } from "@/lib/types";
 import { formatMonthYear, languageColor, prettyRepoName, projectHref } from "@/lib/format";
+import { playUrl } from "@/lib/profile";
 import { Icon } from "./ui";
 
 export default function ProjectCard({ repo, latest = false }: { repo: Repo; latest?: boolean }) {
+  const play = playUrl(repo.name);
   return (
     <article className="group relative flex h-full flex-col rounded-xl border border-line bg-surface p-6 transition-colors duration-200 hover:border-ink/30">
       <div className="flex items-center justify-between gap-3">
@@ -48,6 +50,11 @@ export default function ProjectCard({ repo, latest = false }: { repo: Repo; late
           )}
         </div>
         <div className="relative z-10 flex items-center gap-1">
+          {play && (
+            <a href={play} target="_blank" rel="noopener noreferrer" aria-label={`Play ${prettyRepoName(repo.name)} in your browser`} className="mr-1 inline-flex items-center gap-1.5 rounded-full bg-accent px-3.5 py-1.5 text-xs font-medium text-bg transition-colors hover:bg-ink">
+              <Icon.Play width={13} height={13} /> Play now
+            </a>
+          )}
           {repo.homepage && (
             <a href={repo.homepage} target="_blank" rel="noopener noreferrer" aria-label={`Live demo of ${repo.name}`} className="grid h-9 w-9 place-items-center rounded-full text-muted transition-colors hover:bg-ink/5 hover:text-accent">
               <Icon.Globe width={17} height={17} />

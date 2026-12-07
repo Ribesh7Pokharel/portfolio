@@ -111,4 +111,9 @@ export const Icon = {
       <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
     </svg>
   ),
+  Play: (p: IconProps) => (
+    <svg {...base} {...p}>
+      <path d="M7 4.5v15a.5.5 0 0 0 .76.43l12.2-7.5a.5.5 0 0 0 0-.86L7.76 4.07A.5.5 0 0 0 7 4.5Z" />
+    </svg>
+  ),
 };

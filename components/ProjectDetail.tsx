@@ -2,11 +2,13 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Repo } from "@/lib/types";
 import { formatMonthYear, languageColor, prettyRepoName } from "@/lib/format";
+import { playUrl } from "@/lib/profile";
 import { Icon } from "./ui";
 
 // The project page body. Shared by the server page and its browser fallback.
 export default function ProjectDetail({ repo, languages, children }: { repo: Repo; languages: [string, number][]; children: ReactNode }) {
   const totalBytes = languages.reduce((s, [, n]) => s + n, 0);
+  const play = playUrl(repo.name);
 
   return (
     <article className="mx-auto w-full max-w-3xl px-5 pb-20 pt-28 sm:px-8 sm:pt-32">
@@ -60,6 +62,11 @@ export default function ProjectDetail({ repo, languages, children }: { repo: Rep
         )}
 
         <div className="mt-7 flex flex-wrap gap-3">
+          {play && (
+            <a href={play} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-md bg-clay px-5 py-2.5 text-sm font-medium text-bg transition-colors hover:bg-ink">
+              <Icon.Play width={16} height={16} /> Play now
+            </a>
+          )}
           <a href={repo.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-bg transition-colors hover:bg-ink">
             <Icon.Github width={16} height={16} /> View on GitHub
           </a>
