@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Repo } from "@/lib/types";
+import { fromApi } from "@/lib/live-repos";
 import { isHiddenRepo } from "@/lib/profile";
-import { fromApi } from "./ProjectsGrid";
 import ProjectDetail from "./ProjectDetail";
 import ReadmeClient from "./ReadmeClient";
 import { ReadmeSkeleton } from "./ReadmeMarkdown";

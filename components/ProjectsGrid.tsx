@@ -1,47 +1,20 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import type { Repo } from "@/lib/types";
 import { languageColor } from "@/lib/format";
-import { isHiddenRepo } from "@/lib/profile";
+import { useLiveRepos } from "@/lib/live-repos";
 import { Icon } from "./ui";
 import ProjectCard from "./ProjectCard";
 
 const PAGE = 12;
 
-// Same mapping as lib/github.ts, for the browser fallback fetch.
-export function fromApi(r: Record<string, unknown>): Repo {
-  const g = r as {
-    id: number; name: string; full_name: string; description: string | null; html_url: string; homepage: string | null;
-    language: string | null; stargazers_count: number; forks_count: number; fork: boolean; archived: boolean;
-    topics?: string[]; default_branch: string; created_at: string; pushed_at: string;
-  };
-  return {
-    id: g.id, name: g.name, fullName: g.full_name, description: g.description?.trim() || null, url: g.html_url,
-    homepage: g.homepage?.trim() || null, language: g.language, stars: g.stargazers_count, forks: g.forks_count,
-    fork: g.fork, archived: g.archived, topics: g.topics ?? [], defaultBranch: g.default_branch,
-    createdAt: g.created_at, pushedAt: g.pushed_at,
-  };
-}
-
 export default function ProjectsGrid({ initialRepos, username }: { initialRepos: Repo[]; username: string }) {
-  const [repos, setRepos] = useState<Repo[]>(initialRepos);
-  const [failed, setFailed] = useState(false);
+  const { repos, failed } = useLiveRepos(initialRepos);
   const [query, setQuery] = useState("");
   const [lang, setLang] = useState("All");
   const [showForks, setShowForks] = useState(false);
   const [limit, setLimit] = useState(PAGE);
-
-  // If the server couldn't reach GitHub, try from the browser.
-  useEffect(() => {
-    if (initialRepos.length) return;
-    fetch(`https://api.github.com/users/${username}/repos?per_page=100&sort=pushed&type=owner`)
-      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then((data: Record<string, unknown>[]) =>
-        setRepos(data.map(fromApi).filter((r) => !isHiddenRepo(r.name)).sort((a, b) => Date.parse(b.pushedAt) - Date.parse(a.pushedAt))),
-      )
-      .catch(() => setFailed(true));
-  }, [initialRepos.length, username]);
 
   const base = useMemo(() => repos.filter((r) => showForks || !r.fork), [repos, showForks]);
 

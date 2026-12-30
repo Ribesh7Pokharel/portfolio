@@ -172,13 +172,6 @@ export const playLinks: Record<string, string> = {
 const plays = new Map(Object.entries(playLinks).map(([k, v]) => [k.toLowerCase(), v]));
 export const playUrl = (name: string) => plays.get(name.toLowerCase()) ?? null;
 
-// Live sites, shown as a "Visit site" button in the same style, in place of the small live demo link.
-export const siteLinks: Record<string, string> = {
-  "northern-lights": "https://northern-lights-azure-tau.vercel.app/",
-};
-const sites = new Map(Object.entries(siteLinks).map(([k, v]) => [k.toLowerCase(), v]));
-export const visitUrl = (name: string) => sites.get(name.toLowerCase()) ?? null;
-
 const hidden = new Set(hiddenRepos.map((n) => n.toLowerCase()));
 export const isHiddenRepo = (name: string) => hidden.has(name.toLowerCase());
 
